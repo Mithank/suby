@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grand Scenes — Cinematic Kannada Stories</title>
+  <meta name="description" content="Grand Scenes — short films, poetry and cinematic visuals celebrating Kannada language and landscapes." />
+  <style>
+    :root{
+      --accent:#4f46e5; /* indigo */
+      --muted:#6b7280;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --radius:12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* container */
+    .wrap{max-width:1100px;margin:0 auto;padding:24px;}
+
+    /* header */
+    header{
+      position:sticky;top:0;z-index:30;
+      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.75);
+      border-bottom:1px solid rgba(15,23,42,0.04);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin:0 auto;padding:12px 24px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#06b6d4);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      box-shadow:0 6px 18px rgba(79,70,229,0.12);
+    }
+    nav a{margin-left:16px;text-decoration:none;color:inherit;font-weight:600}
+    .nav-right{display:flex;align-items:center;gap:12px}
+
+    /* hero */
+    .hero{
+      margin-top:22px;
+      border-radius:var(--radius);
+      overflow:hidden;
+      position:relative;
+      color:white;
+      min-height:360px;
+      display:flex;
+      align-items:center;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.55));
+      z-index:1;
+    }
+    .hero-thumb{
+      position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder');
+      background-size:cover;background-position:center;filter:brightness(0.7);
+    }
+    .hero-content{position:relative;z-index:2;padding:42px;display:flex;flex-direction:column;gap:16px}
+    .hero h1{font-size:28px;margin:0;line-height:1.05}
+    .hero p{margin:0;color:rgba(255,255,255,0.92);max-width:760px}
+    .cta{display:flex;gap:12px;margin-top:8px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-secondary{background:rgba(255,255,255,0.95);color:#111827}
+
+    /* grid sections */
+    .section{margin-top:28px;background:transparent;padding:16px 0}
+    .card{background:var(--card);border-radius:10px;padding:16px;box-shadow:0 6px 18px rgba(16,24,40,0.04);}
+
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    .videos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .video-thumb{background:#efefef;height:0;padding-bottom:56%;position:relative;border-radius:8px;overflow:hidden}
+    .video-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+
+    /* contact */
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e7eb;margin-top:8px;font-size:14px}
+    form textarea{min-height:100px;resize:vertical}
+    .form-actions{display:flex;gap:10px;align-items:center;margin-top:10px}
+
+    footer{margin-top:30px;padding:24px 0;color:var(--muted);text-align:center;font-size:14px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .two-col{grid-template-columns:1fr}
+      .videos-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      nav a{display:none}
+      .mobile-toggle{display:block}
+    }
+    @media (max-width:520px){
+      .hero{min-height:300px}
+      .hero h1{font-size:22px}
+      .logo{width:38px;height:38px}
+    }
+
+    /* mobile menu */
+    .mobile-toggle{display:none}
+    .mobile-menu{display:none;padding:12px;background:white;border-top:1px solid rgba(0,0,0,0.04)}
+    .mobile-menu a{display:block;padding:10px 0;text-decoration:none;color:inherit;border-bottom:1px dashed rgba(0,0,0,0.03)}
+    .show{display:block}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="logo">GS</div>
+      <div>
+        <div style="font-weight:700">Grand Scenes</div>
+        <div style="font-size:12px;color:var(--muted)">Cinematic Kannada stories</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#videos">Videos</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+      <a class="btn btn-primary" href="#videos">Watch</a>
+      <button class="btn btn-secondary mobile-toggle" id="menuBtn" aria-expanded="false" style="display:none">Menu</button>
+      <button class="btn btn-secondary" id="mobileMenuBtn" style="display:none">☰</button>
+      <button class="btn btn-secondary" id="langBtn" title="Switch language">KN</button>
+    </div>
+  </div>
+
+  <!-- mobile menu (hidden by default) -->
+  <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#videos">Videos</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main class="wrap" id="home">
+
+  <!-- HERO -->
+  <section class="hero card" aria-labelledby="hero-title">
+    <div class="hero-thumb" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1 id="hero-title">Grand Scenes — cinematic Kannada stories</h1>
+      <p>Short films, origin legends, and poetic visuals crafted to celebrate Kannada language, landscapes and lore. Minimal production, high emotion.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#videos">Watch Videos</a>
+        <a class="btn btn-secondary" href="#contact">Contact Us</a>
+      </div>
+      <div style="margin-top:8px;font-size:13px;color:rgba(255,255,255,0.9)">New release: <strong>Shiva's First Light — short film</strong></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="two-col">
+      <div>
+        <div style="font-size:18px;font-weight:700;margin-bottom:8px">About Grand Scenes</div>
+        <div class="card">
+          <p>We craft cinematic micro-films and narrated visuals that celebrate Kannada literature, folklore and landscapes. Our focus is evocative storytelling with clear, simple production values.</p>
+          <ul style="margin-top:12px;color:var(--muted);">
+            <li>• Short films & micro documentaries</li>
+            <li>• Kannada narration and original poetry</li>
+            <li>• Landscape & drone shots</li>
+          </ul>
+
+          <div style="margin-top:12px">
+            <a class="btn btn-primary" href="#contact">Hire Us</a>
+            <a class="btn" href="#gallery" style="margin-left:8px">View Gallery</a>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="About image" style="width:100%;border-radius:8px;object-fit:cover" />
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" class="section">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0;font-size:18px">Videos</h2>
+      <div style="color:var(--muted);font-size:13px">Selected works & latest releases</div>
+    </div>
+
+    <div class="videos-grid" style="margin-top:12px">
+      <!-- sample items -->
+      <div class="card">
+        <div class="video-thumb"><img alt="video 1" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" /></div>
+        <div style="margin-top:8px;font-weight:700">Shiva's First Light</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:6px">Duration: 6:32</div>
+      </div>
+
+      <div class="card">
+        <div class="video-thumb"><img alt="video 2" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" /></div>
+        <div style="margin-top:8px;font-weight:700">The Old Banyan</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:6px">Duration: 4:50</div>
+      </div>
+
+      <div class="card">
+        <div class="video-thumb"><img alt="video 3" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" /></div>
+        <div style="margin-top:8px;font-weight:700">Ragi Fields — Poem</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:6px">Duration: 3:22</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section">
+    <h2 style="font-size:18px;margin-bottom:8px">Gallery</h2>
+    <div style="color:var(--muted);margin-bottom:12px">Stills, behind-the-scenes and production photos</div>
+
+    <div class="gallery card" style="padding:12px;">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+      <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+      <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="">
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div style="display:flex;gap:16px;flex-direction:column">
+      <div style="font-size:18px;font-weight:700">Contact</div>
+      <div style="color:var(--muted)">Get in touch for collaborations or bookings. We prioritize Kannada narration and local talent.</div>
+
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:12px">
+        <form class="card" onsubmit="event.preventDefault(); alert('Thanks — message captured locally. Replace this with backend handling to submit.');">
+          <label>
+            Your name
+            <input type="text" placeholder="Full name" required>
+          </label>
+
+          <label>
+            Email or phone
+            <input type="text" placeholder="name@example.com or +91-9xxxxxxxxx" required>
+          </label>
+
+          <label>
+            Message
+            <textarea placeholder="Tell us about the project..." required></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Send</button>
+            <a class="btn" href="https://wa.me/919999999999?text=Hi%20Grand%20Scenes" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </form>
+
+        <aside class="card">
+          <div style="font-weight:700">Location</div>
+          <div style="color:var(--muted);margin-top:6px">Kunigal, Karnataka (based)</div>
+
+          <div style="margin-top:12px;font-weight:700">Follow</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <a href="#" style="color:var(--muted);text-decoration:none">YouTube</a>
+            <a href="#" style="color:var(--muted);text-decoration:none">Instagram</a>
+            <a href="#" style="color:var(--muted);text-decoration:none">X</a>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted)">Quick note: We focus on Kannada narration and local talent.</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Grand Scenes — Made with ❤️ in Karnataka
+  </footer>
+
+</main>
+
+<script>
+  // set year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // mobile menu toggle
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuBtnVisible = () => {
+    // show mobile controls when width small
+    const width = window.innerWidth;
+    const show = width <= 900;
+    document.querySelector('nav').style.display = show ? 'none' : 'block';
+    document.querySelector('.mobile-toggle').style.display = show ? 'inline-block' : 'none';
+    if(show){
+      document.getElementById('mobileMenuBtn').style.display = 'inline-block';
+    } else {
+      document.getElementById('mobileMenuBtn').style.display = 'none';
+      mobileMenu.classList.remove('show');
+      mobileMenu.setAttribute('aria-hidden','true');
+    }
+  }
+  menuBtnVisible();
+  window.addEventListener('resize', menuBtnVisible);
+
+  document.getElementById('mobileMenuBtn').addEventListener('click', function(){
+    mobileMenu.classList.toggle('show');
+    const shown = mobileMenu.classList.contains('show');
+    mobileMenu.setAttribute('aria-hidden', !shown);
+  });
+
+  // language toggle simple demo (switch headings to Kannada)
+  const langBtn = document.getElementById('langBtn');
+  let lang = 'en';
+  langBtn.addEventListener('click', function(){
+    if(lang === 'en'){
+      // switch to Kannada (minimal)
+      document.getElementById('hero-title').textContent = 'ಗ್ರ್ಯಾಂಡ್ ಸೀನ್ಸ್ — ದೈವಿಕ ಕನ್ನಡ ಕಥೆಗಳು';
+      document.querySelector('header .brand div div').textContent = 'ದೈವಿಕ ಕನ್ನಡ ಕಥೆಗಳು';
+      lang = 'kn';
+      langBtn.textContent = 'EN';
+    } else {
+      document.getElementById('hero-title').textContent = 'Grand Scenes — cinematic Kannada stories';
+      document.querySelector('header .brand div div').textContent = 'Cinematic Kannada stories';
+      lang = 'en';
+      langBtn.textContent = 'KN';
+    }
+  });
+</script>
+
+</body>
+</html>
